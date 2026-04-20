@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_bdcf9acf30be93c8a04e71173ee9cb0e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<script>
+
+var puntos = [(-2.8999278, -79.0064173), (-2.8995283, -79.0063476), (-2.8985315, -79.0061623), (-2.8997987, -79.0053638), (-2.9000168, -79.0044796), (-2.8982835, -79.0071273), (-2.9009901, -79.0055725), (-2.8990361, -79.0042911), (-2.9002732, -79.0034943), (-2.8992561, -79.0073383), (-2.8980259, -79.0081199), (-2.9014215, -79.004754), (-2.9010115, -79.0046785), (-2.8998772, -79.0074825), (-2.8988022, -79.0051886), (-2.9000076, -79.0072495), (-2.9012343, -79.0036923), (-2.9005191, -79.0025206), (-2.8980241, -79.0041349), (-2.9020091, -79.0061102), (-2.9019932, -79.0061457), (-2.8977943, -79.0091095), (-2.8970127, -79.0079163), (-2.9021166, -79.0062809), (-2.9019523, -79.0038329), (-2.9018095, -79.0065294), (-2.9019462, -79.0065911), (-2.9019523, -79.0038329), (-2.900422, -79.0065092), (-2.897039, -79.0039463), (-2.9007325, -79.0015133), (-2.8995005, -79.0023345), (-2.8982361, -79.0031133), (-2.896063, -79.0077691), (-2.8972698, -79.0069466), (-2.8975364, -79.0101149), (-2.9015173, -79.0071915), (-2.9031004, -79.0065505), (-2.9024592, -79.0029149), (-2.8981124, -79.009838), (-2.9012973, -79.0074906), (-2.8974434, -79.0105764), (-2.9014049, -79.0075693), (-2.8968223, -79.004796), (-2.8960667, -79.0037605), (-2.8992684, -79.0033136), (-2.9017297, -79.0017267), (-2.898482, -79.0021302), (-2.898482, -79.0021302), (-2.8950729, -79.007602), (-2.8958227, -79.0087504), (-2.8992684, -79.0033136), (-2.901648, -79.0072715), (-2.9009803, -79.0004574), (-2.8975174, -79.0059512), (-2.8964998, -79.0099115), (-2.9028733, -79.0020542), (-2.8972074, -79.0112023), (-2.9008197, -79.008005), (-2.9014768, -79.002719), (-2.8988055, -79.0094498), (-2.9041206, -79.0068222), (-2.9008893, -79.0080736), (-2.8974434, -79.0105764), (-2.9011027, -78.9999954), (-2.9025191, -79.0077387), (-2.8977861, -79.0049795), (-2.8965886, -79.0057823), (-2.9039576, -79.0074239), (-2.9033598, -79.0015286), (-2.8963009, -79.0027812), (-2.8975454, -79.0019692), (-2.8950754, -79.0035528), (-2.9012153, -78.9995471), (-2.8987411, -79.0011602), (-2.8967788, -79.0089217), (-2.9014768, -79.002719), (-2.9022987, -79.0081477), (-2.8965886, -79.0057823), (-2.9000116, -79.0003141), (-2.894071, -79.0074179), (-2.8953341, -79.0065885), (-2.8955492, -79.0097608), (-2.8977861, -79.0049795), (-2.8955492, -79.0097608), (-2.8967788, -79.0089217), (-2.9028733, -79.0020542), (-2.9050278, -79.0070636), (-2.9001004, -79.008749), (-2.9051567, -79.0069993), (-2.9001895, -79.0088108), (-2.9052464, -79.0071247), (-2.9052464, -79.0071247), (-2.9052367, -79.0068248), (-2.9021127, -79.0002065), (-2.9037665, -79.0010354), (-2.9018854, -79.0088157), (-2.9051585, -79.0068065), (-2.8993286, -79.0083764), (-2.9030045, -79.00832), (-2.9018854, -79.0088157), (-2.904232, -79.0080386), (-2.8997547, -79.0092154), (-2.8948407, -79.0044392), (-2.8955732, -79.0056029), (-2.8963152, -79.0067819), (-2.897286, -79.0029609), (-2.8965424, -79.0017932), (-2.8965424, -79.0017932), (-2.9020106, -79.0006026), (-2.8998072, -79.0093199), (-2.897286, -79.0029609), (-2.9036611, -79.0084782), (-2.9027149, -79.0007042), (-2.8940257, -79.0033559), (-2.9014698, -78.9985475), (-2.8997554, -79.0013274), (-2.8989868, -79.0001556), (-2.9022471, -78.9997532), (-2.8989868, -79.0001556), (-2.8963152, -79.0067819), (-2.8997554, -79.0013274), (-2.8955732, -79.0056029), (-2.9058813, -79.0073059), (-2.8930262, -79.0072085), (-2.8952582, -79.0107727), (-2.8945046, -79.0095635), (-2.8952357, -79.0108166), (-2.9021005, -79.009389), (-2.8996243, -79.0078704), (-2.9045351, -79.0066374), (-2.9012104, -78.998496), (-2.9036611, -79.0084782), (-2.9023189, -79.0095309), (-2.90443, -79.0003437), (-2.901261, -78.9982348), (-2.9027149, -79.0007042), (-2.9029634, -78.9999134), (-2.9040199, -79.0065049), (-2.9029634, -78.9999134), (-2.8958279, -79.0046238), (-2.8958279, -79.0046238), (-2.8945732, -79.0054163), (-2.8945732, -79.0054163), (-2.9016838, -78.9977075), (-2.9045331, -79.0087098), (-2.8967711, -79.0008278), (-2.8955401, -79.0015927), (-2.8980505, -79.000011), (-2.894264, -79.002401), (-2.9005053, -78.998356), (-2.8930442, -79.0031537), (-2.8990534, -79.0102155), (-2.8992388, -78.999125), (-2.8935393, -79.0093973), (-2.8962356, -79.0109713), (-2.9028827, -79.0099129), (-2.8920112, -79.0070307), (-2.8933061, -79.0062095), (-2.8991343, -79.0102488), (-2.9013783, -78.9976296), (-2.8948018, -79.0085751), (-2.9036462, -79.0064013), (-2.9010836, -78.9977994), (-2.8949788, -79.011829), (-2.8986666, -79.0076647), (-2.903093, -78.9994466), (-2.8946872, -79.0117675), (-2.9051733, -78.9999178)];
+var index = 0;
+var markers = [];
+var map = null;
+
+// Esperar mapa
+function esperarMapa() {
+    if (typeof map_bdcf9acf30be93c8a04e71173ee9cb0e !== 'undefined') {
+        map = map_bdcf9acf30be93c8a04e71173ee9cb0e;
+        console.log("Mapa listo");
+    } else {
+        setTimeout(esperarMapa, 100);
+    }
+}
+
+esperarMapa();
+
+// Paso a paso
+function siguientePaso() {
+    if (!map) return;
+
+    if (index < puntos.length) {
+        var punto = puntos[index];
+
+        var marker = L.circleMarker(punto, {
+            radius: 5,
+            color: 'blue',
+            fillColor: 'blue',
+            fillOpacity: 0.7
+        }).addTo(map);
+
+        markers.push(marker);
+        index++;
+    }
+}
+
+// Reiniciar
+function reiniciar() {
+    if (!map) return;
+
+    for (var i = 0; i < markers.length; i++) {
+        map.removeLayer(markers[i]);
+    }
+
+    markers = [];
+    index = 0;
+}
+
+// Auto play
+function autoplay() {
+    var intervalo = setInterval(function() {
+        if (index >= puntos.length) {
+            clearInterval(intervalo);
+        } else {
+            siguientePaso();
+        }
+    }, 200);
+}
+
+</script>
+    
+<div style="
+position: fixed;
+top: 50px;
+left: 50px;
+z-index:9999;
+background:white;
+padding:12px;
+border-radius:10px;
+box-shadow:2px 2px 8px rgba(0,0,0,0.3);
+font-family: Arial;
+">
+
+<button onclick="siguientePaso()" style="margin:5px; padding:8px; width:140px;">
+▶️ Paso
+</button>
+
+<br>
+
+<button onclick="autoplay()" style="margin:5px; padding:8px; width:140px;">
+⏩ Auto
+</button>
+
+<br>
+
+<button onclick="reiniciar()" style="margin:5px; padding:8px; width:140px;">
+🔄 Reiniciar
+</button>
+
+</div>
+    
+            <div class="folium-map" id="map_bdcf9acf30be93c8a04e71173ee9cb0e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_bdcf9acf30be93c8a04e71173ee9cb0e = L.map(
+                "map_bdcf9acf30be93c8a04e71173ee9cb0e",
+                {
+                    center: [-2.8999278, -79.0064173],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_586c93cc86adbef3446d2e70552c5d21 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_586c93cc86adbef3446d2e70552c5d21.addTo(map_bdcf9acf30be93c8a04e71173ee9cb0e);
+        
+    
+            var poly_line_ac87e1bd8448e450d2c4ccf3da2c661f = L.polyline(
+                [[-2.8999278, -79.0064173], [-2.8995283, -79.0063476], [-2.8997987, -79.0053638], [-2.9009901, -79.0055725], [-2.9014215, -79.004754], [-2.9019523, -79.0038329], [-2.9024592, -79.0029149], [-2.9028733, -79.0020542], [-2.9033598, -79.0015286], [-2.9051733, -78.9999178]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_bdcf9acf30be93c8a04e71173ee9cb0e);
+        
+</script>
+</html>
