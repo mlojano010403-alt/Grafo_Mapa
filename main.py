@@ -1,49 +1,30 @@
-from A_estrella import AEstrella
-from VisorMapas import VisorMapas
-
+from A_estrella_1 import AEstrella
+from VisorMapas_1 import VisorMapas
 from PyQt6.QtWidgets import QApplication
-import sys
-
-
-from PyQt6.QtWidgets import QApplication
-from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtCore import QUrl, Qt
 import sys
 import os
 
-"""app = QApplication(sys.argv)
-
-view = QWebEngineView()
-
-ruta = os.path.abspath("mapa_paso_0.html")
-print("Cargando:", ruta)
-
-view.load(QUrl.fromLocalFile(ruta))
-view.show()
-
-sys.exit(app.exec())
-"""
-
-
-# Crear objeto
+# 1. Inicializar la aplicación de IA
+# El algoritmo A* encontrará la ruta de menor coste [cite: 867, 869]
 aestrella = AEstrella()
 
-# Ejecutar algoritmo
+# ... (resto de tus imports)
+
+
+# 1. Ejecutar algoritmo
 camino, costo, historial = aestrella.ejecutar_astar()
 
-print("Costo total:", costo)
+# 2. Generar datos (ahora 'mapas' es una lista de diccionarios)
+mapas_con_datos = aestrella.generar_mapas(historial, camino)
 
-# Generar mapas
-mapas = aestrella.generar_mapas(historial, camino)
+# Correcto: Accedemos a la ruta dentro del diccionario
+for m in mapas_con_datos:
+    ruta_archivo = m['ruta']
+    if not os.path.exists(ruta_archivo):
+        print(f"⚠️ Error: No se encontró el archivo {ruta_archivo}")
 
-
-import os
-
-for m in mapas:
-    print(m, "EXISTE:", os.path.exists(m))
-    print(os.path.abspath(m))
-
+# 3. Iniciar Visor (PyQt6 leerá los diccionarios)
 app = QApplication(sys.argv)
-ventana = VisorMapas(mapas)
+ventana = VisorMapas(mapas_con_datos) # Pasamos la lista de dicts
 ventana.show()
 sys.exit(app.exec())
